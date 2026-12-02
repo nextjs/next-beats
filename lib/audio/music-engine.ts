@@ -11,6 +11,12 @@ import { genreConfigs, defaultGenreConfig } from './genre-configs';
 import { trackProfiles } from './track-profiles';
 import type { GenreConfig, DrumHit } from './genre-configs';
 
+/**
+ * Output level of a track at 100% volume. Each voice is already quiet, so this sets the
+ * final loudness; the previous value (0.15) left the output around -23 dBFS peak.
+ */
+export const MASTER_LEVEL = 0.5;
+
 let sharedCtx: AudioContext | null = null;
 
 function getAudioContext(): AudioContext {
@@ -251,7 +257,7 @@ export function scheduleBar(
   const kickTimes: number[] = [];
 
   const masterGain = ctx.createGain();
-  masterGain.gain.value = (volume / 100) * 0.15;
+  masterGain.gain.value = (volume / 100) * MASTER_LEVEL;
 
   const reverbNode = createReverb(ctx, config.reverb);
   const dryGain = ctx.createGain();
