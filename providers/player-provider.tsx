@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useReducer, useRef } from 'react'
 import { useListeningMilestones } from '@/hooks/use-listening-milestones';
 import { createAudioRefs, resumeTrack, scheduleTrack, stopAll } from '@/lib/audio/audio-scheduler';
 import type { AudioRefs } from '@/lib/audio/audio-scheduler';
-import { getAudioContext, killAudio, resumeAudio, suspendAudio } from '@/lib/audio/music-engine';
+import { MASTER_LEVEL, getAudioContext, killAudio, resumeAudio, suspendAudio } from '@/lib/audio/music-engine';
 import type { Track } from '@/types/track';
 
 type PlayerState = {
@@ -93,7 +93,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
     refs.volume = volume;
     for (const bar of refs.bars) {
       const ctx = getAudioContext();
-      bar.masterGain.gain.exponentialRampToValueAtTime(Math.max((volume / 100) * 0.15, 0.0001), ctx.currentTime + 0.1);
+      bar.masterGain.gain.exponentialRampToValueAtTime(Math.max((volume / 100) * MASTER_LEVEL, 0.0001), ctx.currentTime + 0.1);
     }
   }, [volume]);
 
