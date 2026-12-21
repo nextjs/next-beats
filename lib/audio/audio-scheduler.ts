@@ -57,8 +57,10 @@ export function getPlaybackBeat(trackId: string, relatedTrackIds?: readonly stri
   return sinceKick < 0.45 ? Math.exp(-sinceKick * 9) : 0;
 }
 
+// The oldest bar has finished its notes but its reverb tail is still sounding, so fade it out
+// rather than cutting it off, which clicks.
 function trimScheduledBars(refs: AudioRefs) {
-  while (refs.bars.length > 3) refs.bars.shift()?.stopAll(true);
+  while (refs.bars.length > 3) refs.bars.shift()?.stopAll();
 }
 
 type ScheduleOptions = {
