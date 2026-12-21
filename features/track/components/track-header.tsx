@@ -38,7 +38,7 @@ export function TrackHeaderSkeleton() {
     <div className="mb-8 flex flex-col items-center gap-4 sm:flex-row sm:items-end sm:gap-6">
       <Skeleton className="skeleton-subtle h-40 w-40 shrink-0 rounded-md shadow-2xl lg:h-48 lg:w-48" />
       <div className="flex min-w-0 flex-1 flex-col items-center gap-1 sm:items-start">
-        <Skeleton className="h-3 w-12" />
+        <Skeleton className="my-0.5 h-3 w-12" />
         <Skeleton className="h-8 w-52 sm:h-9 sm:w-60" />
         <Skeleton className="h-4 w-40" />
         <Skeleton className="mt-1 h-6 w-16 rounded-full" />
